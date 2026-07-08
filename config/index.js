@@ -37,12 +37,15 @@ const config = {
 
   persistence: (process.env.PERSISTENCE || 'json').toLowerCase(),
 
-  // Almacenamiento de comprobantes: 'local' o 'google' (Drive).
+  // Almacenamiento de comprobantes: 'local', 'google' (Drive) o 'cloudinary'.
   // Por defecto sigue a PERSISTENCE, pero puede fijarse por separado.
-  // Ej: PERSISTENCE=google + FILE_STORAGE=local => datos en Sheets, archivos locales.
-  fileStorage: (process.env.FILE_STORAGE || process.env.PERSISTENCE || 'json').toLowerCase() === 'google'
-    ? 'google'
-    : 'local',
+  // Ej: PERSISTENCE=google + FILE_STORAGE=cloudinary => datos en Sheets, archivos en Cloudinary.
+  fileStorage: (() => {
+    const v = (process.env.FILE_STORAGE || process.env.PERSISTENCE || 'json').toLowerCase();
+    if (v === 'google') return 'google';
+    if (v === 'cloudinary') return 'cloudinary';
+    return 'local';
+  })(),
 
   uploads: {
     maxBytes: toInt(process.env.UPLOAD_MAX_MB, 5) * 1024 * 1024,

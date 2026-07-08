@@ -12,6 +12,7 @@ const JsonCrudRepository = require('./json/JsonCrudRepository');
 const LocalFileStorage = require('./local/LocalFileStorage');
 const GoogleSheetsCrudRepository = require('./google/GoogleSheetsCrudRepository');
 const GoogleDriveStorage = require('./google/GoogleDriveStorage');
+const CloudinaryFileStorage = require('./cloudinary/CloudinaryFileStorage');
 const { shortCode } = require('../utils/id');
 const { EXPENSE_COLUMNS } = require('../../config/constants');
 
@@ -58,8 +59,13 @@ function getRepository(collection) {
  */
 function getFileStorage() {
   if (fileStorageInstance) return fileStorageInstance;
-  fileStorageInstance =
-    config.fileStorage === 'google' ? new GoogleDriveStorage() : new LocalFileStorage();
+  if (config.fileStorage === 'google') {
+    fileStorageInstance = new GoogleDriveStorage();
+  } else if (config.fileStorage === 'cloudinary') {
+    fileStorageInstance = new CloudinaryFileStorage();
+  } else {
+    fileStorageInstance = new LocalFileStorage();
+  }
   return fileStorageInstance;
 }
 
