@@ -131,7 +131,8 @@
                 return `<option value="${escape(ov)}" ${sel}>${escape(ol)}</option>`;
               })
               .join('');
-            control = `<select class="form-select" name="${f.name}" ${req}>${opts}</select>`;
+            const dis = f.disabled ? 'disabled' : '';
+            control = `<select class="form-select" name="${f.name}" ${req} ${dis}>${opts}</select>`;
           } else if (f.type === 'textarea') {
             control = `<textarea class="form-control" name="${f.name}" rows="2" ${req}>${escape(val)}</textarea>`;
           } else if (f.type === 'file') {
@@ -141,9 +142,11 @@
             control = `<div class="form-check"><input class="form-check-input" type="checkbox" name="${f.name}" ${ck} /><label class="form-check-label">${escape(f.label)}</label></div>`;
             return `<div class="col-${col} mb-3">${control}</div>`;
           } else {
-            control = `<input class="form-control" type="${f.type || 'text'}" name="${f.name}" value="${escape(val)}" ${req} ${f.step ? `step="${f.step}"` : ''} ${f.min ? `min="${f.min}"` : ''} />`;
+            const dis = f.disabled ? 'disabled' : '';
+            control = `<input class="form-control" type="${f.type || 'text'}" name="${f.name}" value="${escape(val)}" ${req} ${dis} ${f.step ? `step="${f.step}"` : ''} ${f.min ? `min="${f.min}"` : ''} />`;
           }
-          return `<div class="col-${col} mb-3"><label class="form-label">${escape(f.label)}${f.required ? ' *' : ''}</label>${control}</div>`;
+          const help = f.help ? `<div class="form-text">${escape(f.help)}</div>` : '';
+          return `<div class="col-${col} mb-3"><label class="form-label">${escape(f.label)}${f.required ? ' *' : ''}</label>${control}${help}</div>`;
         })
         .join('');
 
