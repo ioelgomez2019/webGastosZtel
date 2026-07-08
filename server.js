@@ -25,7 +25,8 @@ async function verifyGoogle() {
     const meta = await client.sheets.spreadsheets.get({ spreadsheetId: config.google.sheetId });
     logger.info(`Google Sheets conectado: "${meta.data.properties.title}"`);
     logger.info(`Service Account: ${client.serviceAccountEmail}`);
-    if (!config.google.driveFolderId) {
+    // El aviso de Drive solo aplica si los comprobantes se guardan en Drive.
+    if (config.fileStorage === 'google' && !config.google.driveFolderId) {
       logger.warn('GOOGLE_DRIVE_FOLDER_ID no definido: los comprobantes se subiran a la raiz del Drive del Service Account');
     }
   } catch (err) {
