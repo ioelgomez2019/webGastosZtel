@@ -9,18 +9,30 @@
   const TOKEN_KEY = 'wz_token';
   const REFRESH_KEY = 'wz_refresh';
 
+  // La sesion puede vivir en localStorage ("Recordarme") o sessionStorage
+  // (se borra al cerrar el navegador). Buscamos en ambos.
+  function activeStore() {
+    return localStorage.getItem(TOKEN_KEY) ? localStorage : sessionStorage;
+  }
+
   function getToken() {
-    return localStorage.getItem(TOKEN_KEY);
+    return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+  }
+
+  function getRefresh() {
+    return localStorage.getItem(REFRESH_KEY) || sessionStorage.getItem(REFRESH_KEY);
   }
 
   function clearSession() {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(REFRESH_KEY);
-    localStorage.removeItem('wz_user');
+    [localStorage, sessionStorage].forEach((s) => {
+      s.removeItem(TOKEN_KEY);
+      s.removeItem(REFRESH_KEY);
+      s.removeItem('wz_user');
+    });
   }
 
   async function tryRefresh() {
-    const refreshToken = localStorage.getItem(REFRESH_KEY);
+    const refreshToken = getRefresh();
     if (!refreshToken) return false;
     try {
       const res = await fetch('/api/auth/refresh', {
@@ -30,7 +42,7 @@
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        localStorage.setItem(TOKEN_KEY, data.data.accessToken);
+        activeStore().setItem(TOKEN_KEY, data.data.accessToken);
         return true;
       }
     } catch (_) { /* ignore */ }

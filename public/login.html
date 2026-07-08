@@ -15,23 +15,27 @@
       <h4 class="text-center mb-1 fw-bold">WebGastosZtel</h4>
       <p class="text-center text-muted-2 mb-4" style="font-size:.9rem">Control de gastos operativos</p>
 
-      <form id="loginForm" autocomplete="off">
+      <form id="loginForm" autocomplete="on">
         <div class="mb-3">
           <label class="form-label">Usuario</label>
           <div class="input-group">
             <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-            <input type="text" class="form-control" id="username" required autofocus />
+            <input type="text" class="form-control" id="username" name="username" autocomplete="username" required autofocus />
           </div>
         </div>
         <div class="mb-3">
           <label class="form-label">Contrasena</label>
           <div class="input-group">
             <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-            <input type="password" class="form-control" id="password" required />
+            <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required />
             <button class="btn btn-outline-secondary" type="button" id="togglePwd" tabindex="-1">
               <i class="fa-solid fa-eye"></i>
             </button>
           </div>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="remember" checked />
+          <label class="form-check-label" for="remember">Recordarme en este dispositivo</label>
         </div>
         <button type="submit" class="btn btn-primary w-100" id="loginBtn">
           <i class="fa-solid fa-right-to-bracket me-2"></i>Ingresar
@@ -46,13 +50,20 @@
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
-    // Si ya hay sesion, redirige al panel.
-    if (localStorage.getItem('wz_token')) {
+    // Si ya hay sesion (en cualquiera de los dos almacenamientos), redirige al panel.
+    if (localStorage.getItem('wz_token') || sessionStorage.getItem('wz_token')) {
       window.location.href = '/index.html';
     }
 
     const form = document.getElementById('loginForm');
     const btn = document.getElementById('loginBtn');
+
+    // Recordar el ultimo usuario para autocompletar el campo.
+    const lastUser = localStorage.getItem('wz_username');
+    if (lastUser) {
+      document.getElementById('username').value = lastUser;
+      document.getElementById('password').focus();
+    }
 
     document.getElementById('togglePwd').addEventListener('click', () => {
       const p = document.getElementById('password');
@@ -64,11 +75,12 @@
       btn.disabled = true;
       btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Ingresando...';
       try {
+        const username = document.getElementById('username').value.trim();
         const res = await fetch('/api/auth/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            username: document.getElementById('username').value.trim(),
+            username,
             password: document.getElementById('password').value,
           }),
         });
@@ -76,9 +88,17 @@
         if (!res.ok || !data.success) {
           throw new Error(data.message || 'No se pudo iniciar sesion');
         }
-        localStorage.setItem('wz_token', data.data.accessToken);
-        localStorage.setItem('wz_refresh', data.data.refreshToken);
-        localStorage.setItem('wz_user', JSON.stringify(data.data.user));
+        // "Recordarme": localStorage persiste al cerrar el navegador;
+        // si no, sessionStorage se borra al cerrarlo.
+        const remember = document.getElementById('remember').checked;
+        const store = remember ? localStorage : sessionStorage;
+        // Limpia el otro almacenamiento para no dejar sesiones cruzadas.
+        (remember ? sessionStorage : localStorage).removeItem('wz_token');
+        store.setItem('wz_token', data.data.accessToken);
+        store.setItem('wz_refresh', data.data.refreshToken);
+        store.setItem('wz_user', JSON.stringify(data.data.user));
+        // El usuario siempre se recuerda para autocompletar el proximo ingreso.
+        localStorage.setItem('wz_username', username);
         window.location.href = '/index.html';
       } catch (err) {
         Swal.fire({ icon: 'error', title: 'Error', text: err.message });

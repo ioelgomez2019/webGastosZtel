@@ -24,9 +24,9 @@ const config = {
 
   jwt: {
     secret: process.env.JWT_SECRET || 'dev_secret_inseguro_cambiar',
-    expiresIn: process.env.JWT_EXPIRES_IN || '8h',
+    expiresIn: process.env.JWT_EXPIRES_IN || '12h',
     refreshSecret: process.env.JWT_REFRESH_SECRET || 'dev_refresh_secret_inseguro',
-    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '7d',
+    refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN || '30d',
   },
 
   rateLimit: {

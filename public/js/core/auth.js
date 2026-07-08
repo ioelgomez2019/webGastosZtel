@@ -4,9 +4,14 @@
 (function () {
   'use strict';
 
+  // La sesion puede estar en localStorage ("Recordarme") o sessionStorage.
+  function fromStore(key) {
+    return localStorage.getItem(key) || sessionStorage.getItem(key);
+  }
+
   function currentUser() {
     try {
-      return JSON.parse(localStorage.getItem('wz_user') || 'null');
+      return JSON.parse(fromStore('wz_user') || 'null');
     } catch (_) {
       return null;
     }
@@ -18,7 +23,7 @@
   }
 
   function requireAuth() {
-    if (!localStorage.getItem('wz_token')) {
+    if (!fromStore('wz_token')) {
       window.location.href = '/login.html';
       return false;
     }
