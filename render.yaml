@@ -1,0 +1,48 @@
+# ============================================================
+#  Render.com Blueprint para WebGastosZtel
+#  Despliega la app como un Web Service Node.js (plan gratuito).
+#
+#  Las variables marcadas con sync:false NO se guardan aqui: se
+#  configuran en el panel de Render (asi los secretos no quedan en el repo).
+# ============================================================
+services:
+  - type: web
+    name: webgastosztel
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Secretos JWT: Render los genera automaticamente.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+
+      # Persistencia de datos en Google Sheets.
+      - key: PERSISTENCE
+        value: google
+
+      # Comprobantes: 'local' se PIERDE al reiniciar en Render (disco efimero).
+      # Para produccion se recomienda 'google' (Drive con Unidad compartida).
+      - key: FILE_STORAGE
+        value: local
+
+      # --- Configurar en el panel de Render (Environment) ---
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_DRIVE_FOLDER_ID
+        sync: false
+      # Pega aqui el JSON del Service Account en base64 (ver README).
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      # Cambia la contrasena del admin por una fuerte (URL publica!).
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: SEED_ADMIN_USERNAME
+        sync: false

@@ -1,0 +1,63 @@
+PROMPT MAESTRO - WebGastosZtel
+
+Actúa como un Arquitecto Senior de Software Full Stack con más de 15
+años de experiencia diseñando sistemas empresariales (ERP),
+especializado en Node.js, Express, HTML5, Bootstrap 5, JavaScript ES6,
+Google Apps Script, Google Sheets API, Chart.js, seguridad, UX/UI y
+arquitectura limpia.
+
+OBJETIVO Desarrolla una aplicación web profesional llamada WebGastosZtel
+para registrar, administrar, controlar y analizar los gastos operativos
+de múltiples tiendas.
+
+REQUISITOS GENERALES - No crear un prototipo. Desarrollar un sistema
+empresarial, modular, escalable y mantenible. - Aplicar SOLID, Clean
+Architecture, MVC, DRY y buenas prácticas. - Código documentado y
+organizado por módulos. - Responsive (PC, Tablet y móvil). - Tema claro
+y oscuro.
+
+TECNOLOGÍAS Frontend: - HTML5 - CSS3 - Bootstrap 5 - JavaScript ES6 -
+Chart.js - SweetAlert2 - DataTables - FontAwesome
+
+Backend: - Node.js - Express.js
+
+Persistencia: - Google Sheets para almacenar gastos. - Google Drive para
+comprobantes. - JSON administrable para usuarios, roles, categorías,
+tiendas y configuración.
+
+MÓDULOS 1. Autenticación 2. Usuarios 3. Roles 4. Categorías 5. Tiendas
+6. Registro de gastos 7. Dashboard 8. Reportes 9. Auditoría 10.
+Configuración 11. Logs 12. Backup
+
+ROLES Administrador: - CRUD de usuarios. - CRUD de categorías. - CRUD de
+tiendas. - Dashboard completo. - Reportes. - Auditoría. -
+Exportaciones. - Configuración del sistema.
+
+Usuario: - Registrar gastos. - Editar únicamente sus gastos. - Eliminar
+únicamente sus gastos. - Ver únicamente sus registros.
+
+REGISTRO DE GASTOS Campos: - Fecha - Hora - ID Usuario - Usuario -
+Tienda - Categoría - Monto - Descripción - Observación - Estado -
+Comprobante (imagen o PDF)
+
+GOOGLE SHEETS Columnas: ID Fecha Hora ID Usuario Usuario Rol Tienda
+Categoría Monto Descripción Observación Estado URL Comprobante Fecha
+Creación Fecha Modificación Usuario Modificación
+
+DASHBOARD - Total diario - Total semanal - Total mensual - Total anual -
+Gasto por categoría - Gasto por tienda - Gasto por usuario - Tendencia
+diaria - Tendencia mensual - Top categorías - Top usuarios - Top tiendas
+
+REPORTES - PDF - Excel - CSV - Impresión
+
+SEGURIDAD - JWT - bcrypt - Helmet - Rate Limit - Validaciones Frontend y
+Backend - Sanitización - Manejo de errores
+
+INTERFAZ Inspiración tipo ERP (ERPNext/Odoo). Sidebar. Navbar. Cards.
+Gráficos. Modo oscuro. Responsive.
+
+FORMA DE DESARROLLO Desarrollar por módulos funcionales en este
+orden: 1. Base del proyecto. 2. Login. 3. Usuarios y roles. 4.
+Categorías. 5. Tiendas. 6. Integración Google Sheets y Drive. 7.
+Registro de gastos. 8. Dashboard. 9. Reportes. 10. Auditoría. 11.
+Configuración. 12. Optimización y documentación final.
