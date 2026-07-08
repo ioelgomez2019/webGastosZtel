@@ -86,6 +86,8 @@
         const total = rows.reduce((a, r) => a + Number(r.monto || 0), 0);
         document.getElementById('repResumen').innerHTML =
           `${rows.length} gasto(s) — Total: <strong>${ui.money(total)}</strong>`;
+        // Destruir la DataTable ANTES de reemplazar las filas (evita que restaure las viejas).
+        ui.destroyDataTable('#tbl-report');
         document.getElementById('repBody').innerHTML = rows
           .map((r) => `<tr>
             <td>${ui.escape(r.fecha)}</td>

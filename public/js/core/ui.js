@@ -83,12 +83,24 @@
   }
 
   /**
+   * Destruye la DataTable de una tabla si existe.
+   * IMPORTANTE: llamar a esto ANTES de reemplazar el <tbody> manualmente, porque
+   * destroy() restaura las filas que DataTables tenia cacheadas y pisaria el
+   * contenido nuevo. El flujo correcto es: destroyDataTable -> set innerHTML -> dataTable.
+   */
+  function destroyDataTable(selector) {
+    try {
+      if (window.$ && $.fn.dataTable && $.fn.dataTable.isDataTable(selector)) {
+        $(selector).DataTable().destroy();
+      }
+    } catch (_) { /* noop */ }
+  }
+
+  /**
    * Inicializa una DataTable sobre una tabla ya renderizada.
    */
   function dataTable(selector, options) {
-    if ($.fn.dataTable.isDataTable(selector)) {
-      $(selector).DataTable().destroy();
-    }
+    destroyDataTable(selector);
     return $(selector).DataTable(
       Object.assign(
         {
@@ -216,6 +228,7 @@
     setTitle,
     loading,
     dataTable,
+    destroyDataTable,
     formModal,
     view,
   };

@@ -143,6 +143,8 @@
       document.getElementById('totalInfo').innerHTML =
         `<i class="fa-solid fa-receipt me-1"></i>${rows.length} gasto(s) — Total: <strong>${ui.money(total)}</strong>`;
 
+      // Destruir la DataTable ANTES de reemplazar las filas (evita que restaure las viejas).
+      ui.destroyDataTable('#tbl-expenses');
       document.getElementById('expBody').innerHTML = rows
         .map((r) => {
           return `<tr>
